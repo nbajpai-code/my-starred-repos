@@ -2,7 +2,7 @@
 
 Status of your configured arXiv paper trackers.
 
-**Last Updated:** 2026-11-29
+**Last Updated:** 2026-11-30
 
 ## Configured Trackers
 
