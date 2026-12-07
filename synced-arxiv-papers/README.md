@@ -4,6 +4,8 @@ This directory tracks your arXiv paper tracker configurations and sync history.
 
 ## Latest Syncs
 
+- [2026-12-07](2026-12-07/README.md) - Tracker configuration summary
+
 - [2026-12-06](2026-12-06/README.md) - Tracker configuration summary
 
 - [2026-12-05](2026-12-05/README.md) - Tracker configuration summary
