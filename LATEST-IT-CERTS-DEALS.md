@@ -472,6 +472,8 @@ This repository is **automatically updated weekly** via GitHub Actions!
 
 | Date | Update |
 
+| 2026-12-07 | Automated weekly check via GitHub Actions |
+
 | 2026-11-30 | Automated weekly check via GitHub Actions |
 
 | 2026-11-23 | Automated weekly check via GitHub Actions |
@@ -623,8 +625,8 @@ Found a new deal? Please contribute!
 
 **⭐ Star this repo** to bookmark and get notified of updates!
 
-**Last Manual Update:** November 30, 2026
-**Next Automated Check:** December 07, 2026 (Every Monday 9 AM UTC)
+**Last Manual Update:** December 07, 2026
+**Next Automated Check:** December 14, 2026 (Every Monday 9 AM UTC)
 
 ---
 
