@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate Python script syntax
+        run: |
+          python3 - <<'PY'
+          import pathlib, py_compile
+          files = list(pathlib.Path(".").rglob("*.py"))
+          for f in files:
+              if ".git" not in f.parts:
+                  py_compile.compile(str(f), doraise=True)
+          print(f"Verified {len(files)} Python file(s).")
+          PY
+      - name: Validate shell script syntax
+        run: |
+          for f in $(find . -maxdepth 3 -name '*.sh' -not -path './.git/*'); do
+            bash -n "$f"
+          done
+      - name: Verify core documentation files
+        run: |
+          test -s README.md
+          test -s LICENSE
