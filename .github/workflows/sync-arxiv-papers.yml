@@ -197,7 +197,7 @@ jobs:
 
       - name: Create status issue
         if: steps.check.outputs.has_trackers == 'true' && github.event.inputs.create_summary == 'true'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');
