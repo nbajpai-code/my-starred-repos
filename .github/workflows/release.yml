@@ -1,0 +1,34 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run analytics tests and generate catalog health artifact
+        run: |
+          python -m pip install -q pytest ruff bandit
+          ruff check scripts/star_analytics.py scripts/paper_ranker.py tests --select E9,F63,F7,F82
+          bandit -r scripts/star_analytics.py scripts/paper_ranker.py -ll -q
+          PYTHONPATH=. pytest -v
+          mkdir -p dist
+          PYTHONPATH=. python scripts/star_analytics.py > dist/starred-catalog-health.json
+          (cd dist && sha256sum starred-catalog-health.json > SHA256SUMS.txt)
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/* \
+            --title "my-starred-repos ${GITHUB_REF_NAME}" \
+            --generate-notes

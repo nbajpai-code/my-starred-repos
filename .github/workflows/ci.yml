@@ -32,6 +32,12 @@ jobs:
           for f in $(find . -maxdepth 3 -name '*.sh' -not -path './.git/*'); do
             bash -n "$f"
           done
+      - name: Run Ruff, Bandit SAST & Pytest on analytics suite
+        run: |
+          python -m pip install -q pytest ruff bandit
+          ruff check scripts/star_analytics.py scripts/paper_ranker.py tests --select E9,F63,F7,F82
+          bandit -r scripts/star_analytics.py scripts/paper_ranker.py -ll -q
+          PYTHONPATH=. pytest -v
       - name: Verify core documentation files
         run: |
           test -s README.md
